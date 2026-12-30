@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const IMG = {
   man: "https://cdn.21st.dev/video-assets/user_301d0tM3ttjC11Mt7h14MfjnxiI/b67bebc2-a070-486b-9ef5-9a4a3fbb885c.webp",
@@ -14,33 +15,17 @@ const CARD_AVATARS = [
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80",
 ];
 
-const TRUST_AVATARS = [
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
-  "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80",
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
-];
-
 // The design is a fixed 1440x981 stage; it is scaled to the section's width.
 const CSS = `
-:where(.oh *){box-sizing:border-box;margin:0;padding:0}
+@layer base { :where(.oh *){box-sizing:border-box;margin:0;padding:0} }
 .oh{position:relative;width:100%;height:calc(981px * var(--oh-s,1));overflow:hidden;background:#fbfaf7}
 .oh .oh-stage{position:absolute;left:50%;top:0;width:1440px;height:981px;transform:translateX(-50%) scale(var(--oh-s,1));transform-origin:top center;font-family:var(--font-orbit-inter),Inter,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400}
 .oh a{color:inherit;text-decoration:none}
 .oh .abs{position:absolute}
 
-/* nav */
-.oh .logo{left:84px;top:30px;font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:28px}
-.oh .logo sup{font-size:10px;font-weight:500;vertical-align:top;position:relative;top:-1px;margin-left:1px;line-height:inherit}
-.oh .menu{left:520px;top:26px;width:397px;height:38px;border-radius:19px;background:#fbfaf7;box-shadow:inset 0 0 0 1px #ebe9e4,0 1px 2px rgba(0,0,0,.03);display:flex;align-items:center;padding:0 4px}
-.oh .menu a{height:30px;padding:0;border-radius:15px;display:grid;place-items:center;font-size:13.4px;font-weight:500;color:#1b1b1b;letter-spacing:-.01em;transition:background .25s}
-.oh .menu a:hover{background:#f1efea}
-.oh .menu a:nth-child(1){width:82px}.oh .menu a:nth-child(2){width:107px}.oh .menu a:nth-child(3){width:120px}.oh .menu a:nth-child(4){width:67px}
-.oh .menu a.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 10px -4px rgba(0,0,0,.08)}
-.oh .app{left:1224px;top:26px;width:133px;height:38px;border-radius:19px;background:#151515;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:500;letter-spacing:-.01em}
-.oh .app svg,.oh .btn svg{width:12px;height:12px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.oh .app:hover svg{transform:translate(2px,-2px)}
+/* nav (now fixed header outside .oh-stage) */
 
+.oh .btn svg{width:12px;height:12px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 /* headline */
 .oh .h1{left:0;right:0;top:131px;text-align:center;font-family:var(--font-orbit-newsreader),Newsreader,serif;color:#121212}
 .oh .h1 .l1{display:block;font-weight:500;font-size:101.8px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.077em;word-spacing:.09em;transform:translateX(-4.5px) scaleX(.935)}
@@ -101,11 +86,6 @@ const CSS = `
 .oh .badge .star{position:absolute;left:30.5px;top:30.5px;width:29px;height:29px}
 
 /* corners */
-.oh .tl-line{left:84px;top:731px;width:29px;height:2px;background:#d9d7d2;border-radius:1px}
-.oh .trusted{left:84px;top:747px;font-size:15.5px;line-height:19.5px;color:#8b8a87;letter-spacing:-.01em}
-.oh .avs{left:84px;top:803px;display:flex}
-.oh .avs i{width:32px;height:32px;border-radius:50%;background:#bbb center/cover;box-shadow:0 0 0 2.5px #fbfaf7;margin-right:-8px;filter:grayscale(.2)}
-.oh .avs i.plus{background:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:300;color:#1d1d1d;box-shadow:0 6px 16px -6px rgba(0,0,0,.22),0 0 0 2.5px #fbfaf7;filter:none}
 .oh .br-star{left:1271px;top:771px;width:22px;height:24px}
 .oh .br-line{left:1224px;top:814px;width:28px;height:2px;background:#d9d7d2;border-radius:1px}
 .oh .calm{left:1270px;top:810px;font-size:16.2px;line-height:18.5px;color:#8b8a87;letter-spacing:-.01em}
@@ -145,31 +125,23 @@ const CSS = `
 .oh .badge{animation:oh-pop .9s cubic-bezier(.2,1.3,.4,1) 1s both}
 .oh .badge .star,.oh .br-star{animation:oh-twinkle 4s ease-in-out 2s infinite}
 .oh .corner{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) 1.25s both}
-.oh .avs i{animation:oh-pop .6s cubic-bezier(.2,1.4,.4,1) both}
-.oh .avs i:nth-child(1){animation-delay:1.4s}.oh .avs i:nth-child(2){animation-delay:1.48s}.oh .avs i:nth-child(3){animation-delay:1.56s}.oh .avs i:nth-child(4){animation-delay:1.64s}.oh .avs i:nth-child(5){animation-delay:1.74s}
 
 .oh.still *,.oh.still *::before{animation:none!important}
 .oh.still .lines .pulse{display:none}
 
 /* mobile: readable typography & fitted orbit scene */
 @media (max-width:767px){
-  .oh{height:auto;min-height:100svh;padding:18px 16px 32px}
+  .oh{height:auto;min-height:100svh;padding:84px 16px 32px}
   .oh .oh-stage{position:relative;left:auto;top:auto;width:100%;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;text-align:center}
   .oh .abs{position:static}
-  .oh .logo{font-size:20px;line-height:26px;margin-bottom:14px}
-  .oh .menu{width:100%;max-width:340px;height:auto;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;margin-bottom:14px}
-  .oh .menu a{width:auto!important;padding:0 12px;height:30px;font-size:12.5px}
-  .oh .app{display:none}
   .oh .h1{margin-top:8px}
   .oh .h1 .l1,.oh .h1 .l2{font-size:clamp(38px,11vw,54px);line-height:1.02;transform:none}
   .oh .sub{margin-top:14px;font-size:14.5px;line-height:20px;max-width:340px}
   .oh .btn{width:100%;max-width:260px;height:44px;font-size:14.5px;margin-top:12px}
   .oh .go{margin-top:20px}
-  .oh .lines,.oh .cardL,.oh .cardR,.oh .badge,.oh .tl-line,.oh .br-star,.oh .br-line,.oh .calm{display:none}
-  .oh .scene{position:relative;width:100%;height:260px;margin-top:12px;overflow:visible;display:flex;justify-content:center}
-  .oh .world{position:relative;width:1440px;height:981px;flex-shrink:0;transform:scale(.36) translateY(-380px);transform-origin:top center}
-  .oh .trusted{margin-top:16px;font-size:13.5px;line-height:18px}
-  .oh .avs{margin-top:10px;justify-content:center}
+  .oh .lines,.oh .cardL,.oh .cardR,.oh .badge,.oh .br-star,.oh .br-line,.oh .calm{display:none}
+  .oh .scene{position:relative;left:auto;top:auto;width:1440px;height:981px;flex-shrink:0;transform:scale(var(--oh-ms,0.42));transform-origin:top center;margin-top:calc(-420px * var(--oh-ms,0.42));margin-bottom:calc(-981px * (1 - var(--oh-ms,0.42)));pointer-events:none}
+  .oh .world{position:absolute;inset:0;transform-style:preserve-3d}
 }
 `;
 
@@ -243,6 +215,27 @@ export function OrbitHero({
 }: OrbitHeroProps) {
   const root = useRef<HTMLElement>(null);
   const spinRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   useLayoutEffect(() => {
     const el = root.current!;
@@ -250,6 +243,7 @@ export function OrbitHero({
       const w = el.clientWidth;
       const vh = window.innerHeight;
       el.style.setProperty("--oh-s", String(Math.min(w / 1440, vh / 981)));
+      el.style.setProperty("--oh-ms", String(Math.min(0.46, Math.max(0.32, (w - 16) / 760))));
     };
     updateScale();
     const ro = new ResizeObserver(updateScale);
@@ -324,24 +318,66 @@ export function OrbitHero({
 
   const sub = subtitle.split("\n");
   return (
+    <>
+    {/* Fixed responsive navbar (mobile & desktop) */}
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-[#e5e2da]/80 bg-[#fbfaf7]/85 backdrop-blur-md"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <a
+          href="#"
+          className="text-xl font-semibold tracking-[-0.035em] text-[#141414]"
+        >
+          {brand}
+          <sup className="ml-0.5 text-[10px] font-medium">°</sup>
+        </a>
+
+        <nav className="hidden h-[38px] items-center gap-1 rounded-full border border-[#ebe9e4] bg-[#fbfaf7]/95 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:flex">
+          {[
+            { label: "Layanan", href: "#features" },
+            { label: "Alur Kerja", href: "#how-it-works" },
+            { label: "Teknologi", href: "#integrations" },
+            { label: "Portofolio", href: "#projects" },
+            { label: "Paket", href: "#pricing" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="flex h-[30px] items-center rounded-full px-3.5 text-[13px] font-medium tracking-[-0.01em] text-[#1b1b1b] transition-colors hover:bg-[#f1efea]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <a
+            href="#pricing"
+            className="hidden h-[38px] items-center gap-2 rounded-full bg-[#151515] px-5 text-[13px] font-medium tracking-[-0.01em] text-white transition-transform hover:-translate-y-0.5 md:inline-flex"
+          >
+            Konsultasi
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Buka menu navigasi"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#e5e2da] bg-[#fdfdfc] text-[#141414] shadow-xs md:hidden"
+          >
+            <Menu className="h-5 w-5" strokeWidth={1.75} />
+          </button>
+        </div>
+      </div>
+    </header>
+
     <section ref={root} className={"oh" + (className ? " " + className : "")}>
       <style>{CSS}</style>
       <div className="oh-stage">
-        <a href="#" className="abs logo in-nav">
-          {brand}
-          <sup>°</sup>
-        </a>
-        <nav className="abs menu in-nav">
-          <a href="#features">Layanan</a>
-          <a href="#how-it-works">Alur Kerja</a>
-          <a href="#integrations" className="on">
-            Teknologi
-          </a>
-          <a href="#pricing">Paket</a>
-        </nav>
-        <a href="#pricing" className="abs app in-nav">
-          Konsultasi <Arrow d="M3 9L9 3M4 3h5v5" />
-        </a>
 
         <h1 className="abs h1">
           <span className="l1">{titleLine1}</span>
@@ -443,19 +479,6 @@ export function OrbitHero({
           </svg>
         </div>
 
-        <span className="abs tl-line corner" />
-        <p className="abs trusted corner">
-          Dipercaya 50+ bisnis
-          <br />
-          &amp; startup digital.
-        </p>
-        <div className="abs avs">
-          {TRUST_AVATARS.map((a) => (
-            <i key={a} style={{ backgroundImage: `url(${a})` }} />
-          ))}
-          <i className="plus">+</i>
-        </div>
-
         <svg className="abs br-star" viewBox="-11 -12 22 24">
           <path d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z" fill="#141414" />
         </svg>
@@ -467,6 +490,78 @@ export function OrbitHero({
         </p>
       </div>
     </section>
+
+    {/* Full-page mobile hamburger menu (outside .oh so .oh CSS never overrides Tailwind utilities) */}
+    {menuOpen && (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu navigasi"
+        className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0e0e10] p-6 text-[#fbfaf7] md:hidden"
+      >
+        <div className="flex items-center justify-between">
+          <a
+            href="#"
+            onClick={() => setMenuOpen(false)}
+            className="text-xl font-semibold tracking-tight text-[#fbfaf7]"
+          >
+            {brand}
+            <sup className="ml-0.5 text-[10px] font-medium text-[#c6a56b]">°</sup>
+          </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Tutup menu navigasi"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#fbfaf7]"
+          >
+            <X className="h-5 w-5" strokeWidth={1.75} />
+          </button>
+        </div>
+
+        <nav className="flex flex-col divide-y divide-white/10">
+          {[
+            { num: "01", label: "Layanan", href: "#features" },
+            { num: "02", label: "Alur Kerja", href: "#how-it-works" },
+            { num: "03", label: "Teknologi", href: "#integrations" },
+            { num: "04", label: "Portofolio", href: "#projects" },
+            { num: "05", label: "Paket", href: "#pricing" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              className="group flex items-center justify-between py-5 transition-colors"
+            >
+              <div className="flex items-baseline gap-4">
+                <span className="font-mono text-xs text-[#c6a56b]">{item.num}</span>
+                <span
+                  className="text-3xl font-medium tracking-tight text-[#fbfaf7] group-hover:text-[#c6a56b]"
+                  style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
+                >
+                  {item.label}
+                </span>
+              </div>
+              <ArrowUpRight className="h-5 w-5 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#c6a56b]" />
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex flex-col gap-3">
+          <a
+            href="#pricing"
+            onClick={() => setMenuOpen(false)}
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#fbfaf7] text-sm font-semibold text-[#0e0e10]"
+          >
+            Konsultasi Gratis
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <p className="text-center text-[11px] text-white/45">
+            © 2026 {brand}. Jasa Website, SaaS &amp; Produk Digital.
+          </p>
+        </div>
+      </div>
+    )}
+    </>
   );
 }
 
