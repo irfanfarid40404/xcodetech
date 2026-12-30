@@ -101,7 +101,7 @@ export function HowItWorksSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative overflow-x-clip border-y border-[#e5e2da] bg-[#f5f3ed]/85 md:h-[240vh]"
+      className="relative overflow-x-clip border-b border-[#e5e2da] bg-[#f5f3ed] md:h-[240vh]"
     >
       <style>{`
         @keyframes hw-wave {
@@ -129,10 +129,12 @@ export function HowItWorksSection() {
         <div className="grid w-full items-center gap-12 md:grid-cols-12">
           {/* Left Column: Sticky Narrative + Scroll Step Indicator */}
           <div className="md:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e5e2da] bg-[#fdfdfc] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6d6b66]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#c6a56b]" />
-              Alur Kerja
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="h-[1.5px] w-7 rounded-full bg-[#c6a56b]" />
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#7d7c79]">
+                Alur Kerja
+              </span>
+            </div>
             <h2
               className="mt-4 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl sm:leading-[1.06]"
               style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}

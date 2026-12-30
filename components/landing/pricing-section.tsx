@@ -64,10 +64,13 @@ export function PricingSection() {
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#e5e2da] bg-[#fdfdfc] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6d6b66]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c6a56b]" />
-            Paket Layanan
-          </span>
+          <div className="inline-flex items-center gap-3">
+            <span className="h-px w-6 bg-[#c6a56b]/80" />
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#7d7c79]">
+              Paket Layanan
+            </span>
+            <span className="h-px w-6 bg-[#c6a56b]/80" />
+          </div>
           <h2
             className="mt-4 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl"
             style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
