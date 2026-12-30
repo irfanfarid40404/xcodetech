@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { Play, Pause, Plus, Check, Sparkles, RotateCcw, ArrowUpRight } from "lucide-react";
 
 const INITIAL_IDEAS = [
-  { text: "Onboarding empty state", tag: "Product" },
-  { text: "Orbit pacing at 46s", tag: "Design" },
+  { text: "Dashboard analitik SaaS", tag: "Web App" },
+  { text: "Landing page konversi tinggi", tag: "Website" },
 ];
 
 const INITIAL_TASKS = [
-  { id: 1, title: "Draft narrative", done: true },
-  { id: 2, title: "Refine orbit contrast", done: true },
-  { id: 3, title: "Test mobile scale", done: false },
+  { id: 1, title: "Desain sistem & UI", done: true },
+  { id: 2, title: "Integrasi API & auth", done: true },
+  { id: 3, title: "Deploy ke produksi", done: false },
 ];
 
 function PrismCard({
@@ -47,7 +47,6 @@ function PrismCard({
           : "border border-[#e5e2da] bg-[#fdfdfc] text-[#141414] shadow-[0_20px_50px_-30px_rgba(30,25,18,0.2)]"
       } ${className}`}
     >
-      {/* Cursor-tracking prismatic sheen */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
@@ -63,20 +62,20 @@ function PrismCard({
 }
 
 export function FeaturesSection() {
-  const [timerRunning, setTimerRunning] = useState(true);
-  const [secondsLeft, setSecondsLeft] = useState(24 * 60 + 18);
+  const [sprintRunning, setSprintRunning] = useState(true);
+  const [secondsLeft, setSecondsLeft] = useState(14 * 60 + 25);
   const [ideas, setIdeas] = useState(INITIAL_IDEAS);
   const [draftIdea, setDraftIdea] = useState("");
   const [tasks, setTasks] = useState(INITIAL_TASKS);
-  const [mood, setMood] = useState<"Clear" | "Steady" | "Rested">("Clear");
+  const [status, setStatus] = useState<"Stabil" | "Cepat" | "Aman">("Stabil");
 
   useEffect(() => {
-    if (!timerRunning) return;
+    if (!sprintRunning) return;
     const id = setInterval(() => {
       setSecondsLeft((s) => (s > 0 ? s - 1 : 25 * 60));
     }, 1000);
     return () => clearInterval(id);
-  }, [timerRunning]);
+  }, [sprintRunning]);
 
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const secs = String(secondsLeft % 60).padStart(2, "0");
@@ -87,7 +86,7 @@ export function FeaturesSection() {
     e.preventDefault();
     const trimmed = draftIdea.trim();
     if (!trimmed) return;
-    setIdeas((prev) => [{ text: trimmed, tag: "New" }, ...prev.slice(0, 1)]);
+    setIdeas((prev) => [{ text: trimmed, tag: "Baru" }, ...prev.slice(0, 1)]);
     setDraftIdea("");
   };
 
@@ -123,49 +122,47 @@ export function FeaturesSection() {
         <div className="max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#e5e2da] bg-[#fdfdfc] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6d6b66]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#141414]" />
-            Workspace Architecture
+            Layanan Kami
           </span>
           <h2
             className="mt-4 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl sm:leading-[1.06]"
             style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
           >
-            Precision tools for{" "}
-            <span className="italic font-normal text-[#5a5853]">uncluttered minds.</span>
+            Dibangun presisi,{" "}
+            <span className="italic font-normal text-[#5a5853]">siap untuk berkembang.</span>
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-[#7d7c79]">
-          Built like a precision instrument—tactile cards, zero visual noise, and instant feedback
-          across every workflow.
+          Dari landing page berkonversi tinggi hingga aplikasi SaaS full-stack dengan arsitektur
+          bersih dan performa cepat.
         </p>
       </div>
 
       {/* PRISM Bento Card Grid */}
       <div className="mt-14 grid gap-5 lg:grid-cols-12">
-        {/* Flagship Obsidian PRISM Card: Deep Focus */}
+        {/* Flagship Obsidian PRISM Card */}
         <PrismCard dark className="p-7 sm:p-10 lg:col-span-7">
           <div className="flex h-full flex-col justify-between gap-8">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/90">
-                  <span className="flex h-3 items-end gap-[2px]">
-                    <span
-                      className="prism-eq-bar h-full w-[2px] rounded-full bg-[#c6a56b]"
-                      style={{ animationDelay: "0s", animationPlayState: timerRunning ? "running" : "paused" }}
-                    />
-                    <span
-                      className="prism-eq-bar h-full w-[2px] rounded-full bg-[#c6a56b]"
-                      style={{ animationDelay: "0.22s", animationPlayState: timerRunning ? "running" : "paused" }}
-                    />
-                    <span
-                      className="prism-eq-bar h-full w-[2px] rounded-full bg-[#c6a56b]"
-                      style={{ animationDelay: "0.44s", animationPlayState: timerRunning ? "running" : "paused" }}
-                    />
-                  </span>
-                  {timerRunning ? "Deep Focus · Live" : "Paused"}
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/90">
+                <span className="flex h-3 items-end gap-[2px]">
+                  <span
+                    className="prism-eq-bar h-full w-[2px] rounded-full bg-[#c6a56b]"
+                    style={{ animationDelay: "0s", animationPlayState: sprintRunning ? "running" : "paused" }}
+                  />
+                  <span
+                    className="prism-eq-bar h-full w-[2px] rounded-full bg-[#c6a56b]"
+                    style={{ animationDelay: "0.22s", animationPlayState: sprintRunning ? "running" : "paused" }}
+                  />
+                  <span
+                    className="prism-eq-bar h-full w-[2px] rounded-full bg-[#c6a56b]"
+                    style={{ animationDelay: "0.44s", animationPlayState: sprintRunning ? "running" : "paused" }}
+                  />
                 </span>
-              </div>
+                {sprintRunning ? "Build Aktif · Live" : "Dijeda"}
+              </span>
               <span className="font-mono text-[11px] tracking-widest text-white/40">
-                MINDLY // 01
+                XCODETECH // 01
               </span>
             </div>
 
@@ -175,7 +172,7 @@ export function FeaturesSection() {
                   className="text-3xl font-medium tracking-tight text-white sm:text-4xl"
                   style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
                 >
-                  Q2 Product <span className="italic font-normal text-white/75">Narrative</span>
+                  Platform SaaS <span className="italic font-normal text-white/75">&amp; Web App</span>
                 </h3>
               </div>
 
@@ -186,7 +183,6 @@ export function FeaturesSection() {
               </div>
             </div>
 
-            {/* Bottom metallic progress + controls */}
             <div className="space-y-4">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
@@ -199,15 +195,15 @@ export function FeaturesSection() {
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setTimerRunning((r) => !r)}
+                    onClick={() => setSprintRunning((r) => !r)}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#0e0e10] transition-transform hover:scale-[1.03] active:scale-[0.98]"
                   >
-                    {timerRunning ? (
+                    {sprintRunning ? (
                       <Pause className="h-3.5 w-3.5" />
                     ) : (
                       <Play className="h-3.5 w-3.5" />
                     )}
-                    {timerRunning ? "Pause" : "Resume"}
+                    {sprintRunning ? "Jeda" : "Lanjut"}
                   </button>
                   <button
                     type="button"
@@ -218,37 +214,37 @@ export function FeaturesSection() {
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
                 </div>
-                <span className="text-xs text-white/45">Ambient · Soft Rain</span>
+                <span className="text-xs text-white/45">Stack · Next.js &amp; Cloud</span>
               </div>
             </div>
           </div>
         </PrismCard>
 
-        {/* Right Top Card: Instant Ideas */}
+        {/* Right Top Card: Brief Cepat */}
         <PrismCard className="p-7 sm:p-8 lg:col-span-5">
           <div className="flex h-full flex-col justify-between gap-6">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] font-semibold tracking-widest text-[#8b8a87]">
-                02 // CAPTURE
+                02 // KONSEP PRODUK
               </span>
               <span className="rounded-md border border-[#e5e2da] bg-[#f7f5f0] px-2 py-0.5 font-mono text-[11px] text-[#5a5955]">
                 ⌘ K
               </span>
             </div>
 
-            <h3 className="text-xl font-medium tracking-tight text-[#141414]">Instant Ideas</h3>
+            <h3 className="text-xl font-medium tracking-tight text-[#141414]">Brief Cepat</h3>
 
             <form onSubmit={handleAddIdea} className="flex gap-2">
               <input
                 type="text"
                 value={draftIdea}
                 onChange={(e) => setDraftIdea(e.target.value)}
-                placeholder="Type an idea + Enter..."
+                placeholder="Tulis fitur + Enter..."
                 className="h-10 flex-1 rounded-xl border border-[#e5e2da] bg-[#fbfaf7] px-3.5 text-sm text-[#141414] placeholder:text-[#a3a19c] focus:border-[#141414] focus:bg-white focus:outline-none"
               />
               <button
                 type="submit"
-                aria-label="Add idea"
+                aria-label="Tambah ide fitur"
                 className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#141414] text-white transition-transform hover:scale-105 active:scale-95"
               >
                 <Plus className="h-4 w-4" />
@@ -274,21 +270,19 @@ export function FeaturesSection() {
           </div>
         </PrismCard>
 
-        {/* Bottom Left Card: Actionable Plans */}
+        {/* Bottom Left Card: Roadmap Rilis */}
         <PrismCard className="p-7 sm:p-8 lg:col-span-6">
           <div className="flex h-full flex-col justify-between gap-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] font-semibold tracking-widest text-[#8b8a87]">
-                03 // MILESTONES
+                03 // DELIVERABLES
               </span>
               <span className="rounded-full border border-[#e5e2da] bg-[#f3f1eb] px-2.5 py-0.5 font-mono text-xs font-medium text-[#141414]">
-                {completedCount}/{tasks.length} done
+                {completedCount}/{tasks.length} selesai
               </span>
             </div>
 
-            <h3 className="text-xl font-medium tracking-tight text-[#141414]">
-              Actionable Plans
-            </h3>
+            <h3 className="text-xl font-medium tracking-tight text-[#141414]">Roadmap Rilis</h3>
 
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f0eee9]">
               <div
@@ -327,29 +321,29 @@ export function FeaturesSection() {
           </div>
         </PrismCard>
 
-        {/* Bottom Right Card: Mental Calm */}
+        {/* Bottom Right Card: Reliabilitas */}
         <PrismCard className="p-7 sm:p-8 lg:col-span-6">
           <div className="flex h-full flex-col justify-between gap-6 sm:flex-row sm:items-center">
             <div className="flex-1 space-y-4">
               <div className="flex items-center justify-between sm:justify-start sm:gap-3">
                 <span className="font-mono text-[11px] font-semibold tracking-widest text-[#8b8a87]">
-                  04 // EVENING RESET
+                  04 // RELIABILITAS
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-[#8b8a87] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
 
               <h3 className="text-xl font-medium tracking-tight text-[#141414]">
-                Mental Calm
+                Maintenance &amp; Scale
               </h3>
 
               <div className="flex flex-wrap gap-2">
-                {(["Clear", "Steady", "Rested"] as const).map((state) => (
+                {(["Stabil", "Cepat", "Aman"] as const).map((state) => (
                   <button
                     key={state}
                     type="button"
-                    onClick={() => setMood(state)}
+                    onClick={() => setStatus(state)}
                     className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                      mood === state
+                      status === state
                         ? "bg-[#141414] text-white"
                         : "border border-[#e5e2da] bg-[#fbfaf7] text-[#5a5955] hover:border-[#141414]"
                     }`}
@@ -360,12 +354,11 @@ export function FeaturesSection() {
               </div>
             </div>
 
-            {/* Prismatic Breathing Orb */}
             <div className="relative mx-auto flex h-36 w-36 shrink-0 items-center justify-center sm:mx-0">
               <div className="prism-breathe absolute inset-1 rounded-full bg-gradient-to-br from-[#e7dcc4] via-[#f2ece0] to-[#d9c49c]/60 blur-md" />
               <div className="relative flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#e5e2da] bg-[#fdfdfc]/95 shadow-sm">
-                <span className="text-xs font-semibold text-[#141414]">Breathe</span>
-                <span className="text-[11px] text-[#7d7c79]">{mood}</span>
+                <span className="text-xs font-semibold text-[#141414]">99.9%</span>
+                <span className="text-[11px] text-[#7d7c79]">{status}</span>
               </div>
             </div>
           </div>

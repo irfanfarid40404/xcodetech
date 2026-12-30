@@ -5,126 +5,136 @@ import { Check } from "lucide-react";
 
 const PLANS = [
   {
-    name: "Personal",
-    monthly: 0,
-    annual: 0,
-    description: "Everything you need to capture ideas and build a calm daily routine.",
-    cta: "Start for free",
+    name: "Landing Page",
+    projectPrice: "Rp 4,5jt",
+    retainerPrice: "Rp 3,5jt",
+    unitProject: "/ proyek",
+    unitRetainer: "/ bulan",
+    description: "Website profil bisnis atau kampanye produk yang cepat, responsif, dan siap SEO.",
+    cta: "Pilih Landing Page",
     highlighted: false,
     features: [
-      "Unlimited notes & quick captures",
-      "Sync across 2 devices",
-      "Daily focus timer & calm reset",
-      "30-day version history",
+      "Desain UI/UX kustom & animasi halus",
+      "Optimasi kecepatan & SEO dasar",
+      "Integrasi WhatsApp & formulir leads",
+      "Gratis revisi & deploy siap pakai",
     ],
   },
   {
-    name: "Pro",
-    monthly: 12,
-    annual: 9,
-    description: "For creators and thinkers who want unlimited sync, voice AI, and integrations.",
-    cta: "Get Mindly Pro",
+    name: "SaaS & Web App",
+    projectPrice: "Rp 15jt",
+    retainerPrice: "Rp 12jt",
+    unitProject: "/ MVP",
+    unitRetainer: "/ bulan",
+    description: "Aplikasi web & SaaS full-stack lengkap dengan autentikasi, database, dan pembayaran.",
+    cta: "Bangun SaaS Sekarang",
     highlighted: true,
     features: [
-      "Unlimited devices & offline mode",
-      "Voice-to-structured-note transcription",
-      "Calendar, Notion, Linear & Slack sync",
-      "Unlimited history & encrypted backup",
+      "Arsitektur Next.js + Database terkelola",
+      "Sistem login, role user & dashboard",
+      "Integrasi payment gateway (Xendit/Stripe)",
+      "Garansi maintenance & dokumentasi kode",
     ],
   },
   {
-    name: "Team",
-    monthly: 24,
-    annual: 19,
-    description: "Shared spaces for small product teams to align goals without meeting overload.",
-    cta: "Start team trial",
+    name: "Dedicated Partner",
+    projectPrice: "Rp 28jt",
+    retainerPrice: "Rp 22jt",
+    unitProject: "/ paket",
+    unitRetainer: "/ bulan",
+    description: "Tim desain & engineering khusus untuk pengembangan produk digital berkelanjutan.",
+    cta: "Diskusi Kebutuhan",
     highlighted: false,
     features: [
-      "Everything in Pro",
-      "Shared team spaces & project rooms",
-      "Async weekly progress digests",
-      "Priority support & admin controls",
+      "Semua fitur paket SaaS & Web App",
+      "Pengembangan fitur rutin tiap sprint",
+      "Audit performa, keamanan & skalabilitas",
+      "Dukungan prioritas langsung via Slack/WA",
     ],
   },
 ];
 
 export function PricingSection() {
-  const [annual, setAnnual] = useState(true);
+  const [retainer, setRetainer] = useState(false);
 
   return (
     <section
       id="pricing"
-      className="border-t border-[#ebe9e4] bg-[#f7f5f0]/60 py-24 sm:py-32"
+      className="border-t border-[#e5e2da] bg-[#f5f3ed]/70 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center rounded-full border border-[#ebe9e4] bg-[#fdfdfc] px-3.5 py-1 text-xs font-medium tracking-tight text-[#7d7c79]">
-            Simple pricing
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#e5e2da] bg-[#fdfdfc] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6d6b66]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c6a56b]" />
+            Paket Layanan
           </span>
           <h2
-            className="mt-5 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl"
+            className="mt-4 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl"
             style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
           >
-            Start free, upgrade{" "}
-            <span className="italic font-normal">when you&apos;re ready.</span>
+            Investasi transparan,{" "}
+            <span className="italic font-normal text-[#5a5853]">sesuai skala produk Anda.</span>
           </h2>
 
-          <div className="mt-8 inline-flex items-center rounded-full border border-[#ebe9e4] bg-[#fdfdfc] p-1">
+          <div className="mt-8 inline-flex items-center rounded-full border border-[#e5e2da] bg-[#fdfdfc] p-1">
             <button
               type="button"
-              onClick={() => setAnnual(false)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                !annual ? "bg-[#141414] text-white" : "text-[#7d7c79] hover:text-[#141414]"
+              onClick={() => setRetainer(false)}
+              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                !retainer ? "bg-[#0e0e10] text-white" : "text-[#7d7c79] hover:text-[#141414]"
               }`}
             >
-              Monthly
+              Per Proyek
             </button>
             <button
               type="button"
-              onClick={() => setAnnual(true)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                annual ? "bg-[#141414] text-white" : "text-[#7d7c79] hover:text-[#141414]"
+              onClick={() => setRetainer(true)}
+              className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                retainer ? "bg-[#0e0e10] text-white" : "text-[#7d7c79] hover:text-[#141414]"
               }`}
             >
-              Annual <span className="ml-1 opacity-75">Save 25%</span>
+              Retainer <span className="ml-1 text-[#c6a56b]">Hemat 20%</span>
             </button>
           </div>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {PLANS.map((plan) => {
-            const price = annual ? plan.annual : plan.monthly;
+            const price = retainer ? plan.retainerPrice : plan.projectPrice;
+            const unit = retainer ? plan.unitRetainer : plan.unitProject;
             return (
               <div
                 key={plan.name}
-                className={`flex flex-col justify-between rounded-3xl p-8 ${
+                className={`flex flex-col justify-between rounded-[26px] p-8 ${
                   plan.highlighted
-                    ? "border border-[#141414] bg-[#141414] text-white shadow-[0_24px_48px_-20px_rgba(20,20,20,0.45)]"
-                    : "border border-[#ebe9e4] bg-[#fdfdfc] text-[#141414] shadow-[0_12px_32px_-22px_rgba(40,35,25,0.2)]"
+                    ? "border border-white/10 bg-[#0e0e10] text-white shadow-[0_28px_60px_-24px_rgba(0,0,0,0.55)]"
+                    : "border border-[#e5e2da] bg-[#fdfdfc] text-[#141414] shadow-[0_14px_36px_-24px_rgba(30,25,18,0.18)]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-medium">{plan.name}</h3>
                     {plan.highlighted && (
-                      <span className="rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-medium">
-                        Most popular
+                      <span className="rounded-full bg-[#c6a56b]/20 px-3 py-0.5 text-[11px] font-medium text-[#c6a56b]">
+                        Populer
                       </span>
                     )}
                   </div>
-                  <div className="mt-5 flex items-baseline gap-1">
-                    <span className="text-4xl font-semibold tracking-tight">${price}</span>
+                  <div className="mt-5 flex items-baseline gap-1.5">
+                    <span className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                      {price}
+                    </span>
                     <span
                       className={`text-sm ${
-                        plan.highlighted ? "text-white/65" : "text-[#8b8a87]"
+                        plan.highlighted ? "text-white/60" : "text-[#8b8a87]"
                       }`}
                     >
-                      / month
+                      {unit}
                     </span>
                   </div>
                   <p
                     className={`mt-3 text-sm leading-relaxed ${
-                      plan.highlighted ? "text-white/75" : "text-[#7d7c79]"
+                      plan.highlighted ? "text-white/70" : "text-[#7d7c79]"
                     }`}
                   >
                     {plan.description}
@@ -135,7 +145,7 @@ export function PricingSection() {
                       <li key={feat} className="flex items-start gap-2.5 text-sm">
                         <Check
                           className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            plan.highlighted ? "text-[#acdf40]" : "text-[#141414]"
+                            plan.highlighted ? "text-[#c6a56b]" : "text-[#141414]"
                           }`}
                         />
                         <span className={plan.highlighted ? "text-white/90" : "text-[#1b1b1b]"}>
@@ -150,8 +160,8 @@ export function PricingSection() {
                   href="#"
                   className={`mt-8 inline-flex h-11 items-center justify-center rounded-full text-sm font-medium transition-opacity hover:opacity-90 ${
                     plan.highlighted
-                      ? "bg-white text-[#141414]"
-                      : "bg-[#141414] text-white"
+                      ? "bg-white text-[#0e0e10]"
+                      : "bg-[#0e0e10] text-white"
                   }`}
                 >
                   {plan.cta}

@@ -6,32 +6,32 @@ import { Mic, Layers, Target } from "lucide-react";
 const STEPS = [
   {
     num: "01",
-    tag: "Capture",
-    title: "Capture in the moment",
+    tag: "Diskusi",
+    title: "Konsultasi & Arsitektur",
     description:
-      "Jot down a quick line, speak a voice memo on your walk, or clip a reference from anywhere. Mindly transcribes and cleans it up automatically.",
+      "Kami memetakan kebutuhan bisnis, alur pengguna, dan target rilis Anda agar produk dibangun tepat sasaran.",
   },
   {
     num: "02",
-    tag: "Organize",
-    title: "Auto-organized by context",
+    tag: "Produksi",
+    title: "Desain & Pengembangan",
     description:
-      "No folders to maintain. Mindly groups related thoughts into living spaces—Ideas, Plans, Notes, and Goals—ready whenever you need them.",
+      "Tim kami mengerjakan UI/UX, frontend, hingga backend SaaS secara transparan dengan update progres setiap sprint.",
   },
   {
     num: "03",
-    tag: "Execute",
-    title: "Enter calm execution",
+    tag: "Rilis",
+    title: "Peluncuran & Skalabilitas",
     description:
-      "Pick one priority, start a focus timer, and watch the rest of the interface fade away until you are ready for your next step.",
+      "Website atau produk digital Anda tayang dengan performa optimal, SEO rapi, dan infrastruktur yang siap tumbuh.",
   },
 ];
 
 function StepVisual({ index }: { index: number }) {
   const visuals = [
-    { Icon: Mic, label: "Voice · Instant capture" },
-    { Icon: Layers, label: "Auto-grouped context" },
-    { Icon: Target, label: "Single-priority focus" },
+    { Icon: Mic, label: "Brief · Pemetaan cepat" },
+    { Icon: Layers, label: "Sprint · Update berkala" },
+    { Icon: Target, label: "Siap tayang · Terkelola" },
   ];
   const { Icon, label } = visuals[index] ?? visuals[0];
 
@@ -131,18 +131,18 @@ export function HowItWorksSection() {
           <div className="md:col-span-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e5e2da] bg-[#fdfdfc] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6d6b66]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#c6a56b]" />
-              How it works
+              Alur Kerja
             </span>
             <h2
               className="mt-4 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl sm:leading-[1.06]"
               style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
             >
-              From scattered sparks{" "}
-              <span className="italic font-normal text-[#5a5853]">to steady momentum.</span>
+              Dari konsep awal{" "}
+              <span className="italic font-normal text-[#5a5853]">hingga siap rilis.</span>
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#7d7c79]">
-              Scroll to step through the workflow—each stage builds quietly on the last without
-              overwhelming your screen.
+              Scroll untuk melihat proses pengerjaan produk digital di xcodetech—terstruktur,
+              transparan, dan tanpa drama.
             </p>
 
             {/* Step Progress List (Desktop) */}
@@ -225,10 +225,10 @@ export function HowItWorksSection() {
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-semibold tracking-widest text-[#c6a56b]">
-                          STEP {step.num} {"//"} {step.tag.toUpperCase()}
+                          TAHAP {step.num} {"//"} {step.tag.toUpperCase()}
                         </span>
                         <span className="rounded-full border border-white/10 bg-white/5 px-3 py-0.5 font-mono text-[11px] text-white/60">
-                          {idx + 1} of {STEPS.length}
+                          {idx + 1} dari {STEPS.length}
                         </span>
                       </div>
 
@@ -257,7 +257,7 @@ export function HowItWorksSection() {
                   className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#0e0e10] p-6 text-white shadow-[0_20px_50px_-24px_rgba(0,0,0,0.55)]"
                 >
                   <span className="font-mono text-[11px] font-semibold tracking-widest text-[#c6a56b]">
-                    STEP {step.num} {"//"} {step.tag.toUpperCase()}
+                    TAHAP {step.num} {"//"} {step.tag.toUpperCase()}
                   </span>
                   <h3
                     className="mt-3 text-2xl font-medium tracking-tight text-white"

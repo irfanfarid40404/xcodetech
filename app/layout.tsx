@@ -26,15 +26,15 @@ const orbitNewsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Mindly° — A clearer mind for a brighter you",
+  title: "xcodetech° — Jasa Pembuatan Website, SaaS & Produk Digital",
   description:
-    "Mindly helps you capture ideas, organize your thoughts, and stay focused — all in one beautiful space.",
+    "xcodetech membantu bisnis dan startup merancang serta membangun website, aplikasi SaaS, dan produk digital berkinerja tinggi.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${geistSans.variable} ${geistMono.variable} ${orbitInter.variable} ${orbitNewsreader.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#fbfaf7] text-[#141414]">

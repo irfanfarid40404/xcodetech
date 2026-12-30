@@ -181,17 +181,17 @@ type Panel = [number, number, number, number, string, PanelExtra?];
 
 // [angle, arc, y, height, kind, extra]
 const P: Panel[] = [
-  [-18.1, 33.5, -34.3, 84.2, "card", ["ic-g", "Focus", "Deep work, bigger results.", "h"]],
-  [-4.9, 29.2, 102, 74.5, "card", ["ic-p", "Ideas", "Capture everything."]],
-  [47.3, 38.9, 43.6, 74.1, "card", ["ic-o", "Plan", "Turn ideas into action."]],
+  [-18.1, 33.5, -34.3, 84.2, "card", ["ic-g", "SaaS", "Aplikasi web siap skala.", "h"]],
+  [-4.9, 29.2, 102, 74.5, "card", ["ic-p", "Website", "Cepat & konversi tinggi."]],
+  [47.3, 38.9, 43.6, 74.1, "card", ["ic-o", "UI/UX", "Desain rapi & berkarakter."]],
   [-41.5, 29.6, 86.4, 89.7, "tile", "m"],
   [44.3, 29, 157.6, 75.6, "tile", "n"],
-  [-103.8, 24, -30, 92, "card", ["ic-b", "Notes", "Jot it down."]],
+  [-103.8, 24, -30, 92, "card", ["ic-b", "API", "Integrasi sistem mulus."]],
   [112.6, 20.8, -22, 90, "drk"],
   [-105.2, 21, 90.9, 73, "tile", "h"],
   [-127.3, 16, 72.5, 78, "glass"],
-  [115.5, 25, 120, 70, "card", ["ic-k", "Goals", "Track progress."]],
-  [150, 22, -30, 92, "card", ["ic-t", "Calm", "Breathe, reset."]],
+  [115.5, 25, 120, 70, "card", ["ic-k", "Produk", "Dari MVP hingga rilis."]],
+  [150, 22, -30, 92, "card", ["ic-t", "Aman", "Infrastruktur terkelola."]],
   [178, 26, 70, 84, "tile", "m"],
   [-150, 22, -25, 100, "glass"],
   [-175, 18, 150, 50, "glass"],
@@ -232,12 +232,12 @@ export interface OrbitHeroProps {
 }
 
 export function OrbitHero({
-  brand = "Mindly",
-  titleLine1 = "A clearer mind",
-  titleLine2 = "for a brighter you.",
-  subtitle = "Mindly helps you capture ideas, organize your thoughts,\nand stay focused — all in one beautiful space.",
-  primaryCta = "Get started free",
-  secondaryCta = "Watch video",
+  brand = "xcodetech",
+  titleLine1 = "Website & SaaS",
+  titleLine2 = "untuk bisnis modern.",
+  subtitle = "xcodetech merancang dan membangun website, aplikasi SaaS,\nserta produk digital yang cepat, aman, dan siap berkembang.",
+  primaryCta = "Mulai proyek",
+  secondaryCta = "Lihat alur",
   ringSeconds = 46,
   className,
 }: OrbitHeroProps) {
@@ -332,15 +332,15 @@ export function OrbitHero({
           <sup>°</sup>
         </a>
         <nav className="abs menu in-nav">
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
+          <a href="#features">Layanan</a>
+          <a href="#how-it-works">Alur Kerja</a>
           <a href="#integrations" className="on">
-            Integrations
+            Teknologi
           </a>
-          <a href="#pricing">Pricing</a>
+          <a href="#pricing">Paket</a>
         </nav>
         <a href="#pricing" className="abs app in-nav">
-          Get the app <Arrow d="M3 9L9 3M4 3h5v5" />
+          Konsultasi <Arrow d="M3 9L9 3M4 3h5v5" />
         </a>
 
         <h1 className="abs h1">
@@ -395,14 +395,14 @@ export function OrbitHero({
               <b />
             </span>
             <h4>
-              Turn thoughts
+              Ubah ide jadi
               <br />
-              into progress.
+              produk nyata.
             </h4>
             <p>
-              Capture, organise and
+              Desain, kode, dan
               <br />
-              do more.
+              siap rilis.
             </p>
           </div>
         </div>
@@ -415,14 +415,14 @@ export function OrbitHero({
               <i className="plus">+</i>
             </span>
             <h4>
-              Ideas, anytime,
+              Cepat, rapi,
               <br />
-              anywhere.
+              siap scale.
             </h4>
             <p>
-              Sync across all
+              Performa tinggi di
               <br />
-              your devices.
+              semua perangkat.
             </p>
           </div>
         </div>
@@ -434,7 +434,7 @@ export function OrbitHero({
             </defs>
             <text>
               <textPath href="#oh-circ" startOffset="0" textLength="222">
-                A MORE FOCUSED YOU • EVERYDAY —
+                SOLUSI WEB &amp; SAAS • TERPERCAYA —
               </textPath>
             </text>
           </svg>
@@ -445,9 +445,9 @@ export function OrbitHero({
 
         <span className="abs tl-line corner" />
         <p className="abs trusted corner">
-          Trusted by 50,000+
+          Dipercaya 50+ bisnis
           <br />
-          creators worldwide.
+          &amp; startup digital.
         </p>
         <div className="abs avs">
           {TRUST_AVATARS.map((a) => (
@@ -461,9 +461,9 @@ export function OrbitHero({
         </svg>
         <span className="abs br-line corner" />
         <p className="abs calm corner">
-          Less chaos.
+          Lebih cepat.
           <br />
-          More clarity.
+          Lebih terukur.
         </p>
       </div>
     </section>
