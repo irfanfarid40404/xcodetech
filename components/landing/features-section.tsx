@@ -35,28 +35,54 @@ const DEAL_CARDS: DealCard[] = SERVICE_ITEMS.map((item) => {
   return {
     label: `${item.title}: ${item.line}`,
     content: (
-      <div className="relative h-full w-full overflow-hidden rounded-[inherit] border border-[#e5e2da] bg-[var(--deal-bg,#fdfdfc)] text-[var(--deal-ink,#141414)] shadow-[0_20px_50px_-28px_rgba(30,25,18,0.18)] [container-type:size]">
+      <div className="relative h-full w-full overflow-hidden rounded-[inherit] border border-white/10 bg-[var(--deal-bg,#0e0e10)] text-[var(--deal-ink,#ffffff)] [container-type:size]">
+        {/* Subtle 40px architectural grid overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundSize: "40px 40px",
+            backgroundImage:
+              "linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px)",
+          }}
+        />
+
+        {/* Soft Champagne Gold corner glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-[18cqw] -right-[18cqw] h-[64cqw] w-[64cqw] rounded-full bg-[#c6a56b]/20 blur-3xl"
+        />
+
         <div className="relative z-10 flex h-full flex-col justify-between p-[6.5cqw]">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[3.4cqw] font-semibold tracking-[0.16em] text-[var(--deal-mute,#8b8a87)]">
-              {item.num}
-            </span>
-            <span className="flex h-[8cqw] w-[8cqw] items-center justify-center rounded-[2.2cqw] border border-black/10 bg-black/[0.04]">
-              <Icon className="h-[4.2cqw] w-[4.2cqw]" strokeWidth={1.7} />
+          <div className="flex items-center gap-[2.4cqw]">
+            <span className="h-px w-[4.5cqw] bg-[#c6a56b]/70" />
+            <span className="font-mono text-[3cqw] font-medium tracking-[0.22em] text-[#c6a56b]">
+              {item.num} / 04
             </span>
           </div>
 
-          <div>
+          <div className="max-w-[78%]">
             <div
-              className="text-[8.5cqw] leading-none font-medium tracking-[-0.03em]"
+              className="text-[8.8cqw] leading-none font-medium tracking-[-0.03em]"
               style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
             >
               {item.title}
             </div>
-            <p className="mt-[2.2cqw] max-w-[78%] text-[3.7cqw] leading-[1.35] text-[var(--deal-mute,#7d7c79)]">
+            <p className="mt-[2.4cqw] text-[3.7cqw] leading-[1.4] text-[var(--deal-mute,rgba(255,255,255,0.65))]">
               {item.line}
             </p>
           </div>
+        </div>
+
+        {/* Oversized Corner Bleed Icon */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-[7cqw] -right-[7cqw] z-0 select-none"
+        >
+          <Icon
+            className="h-[38cqw] w-[38cqw] -rotate-12 text-[#c6a56b]/20"
+            strokeWidth={0.9}
+          />
         </div>
       </div>
     ),
@@ -69,21 +95,23 @@ export function FeaturesSection() {
       id="features"
       cards={DEAL_CARDS}
       tint="#c6a56b"
-      tintInk="#141414"
+      tintInk="#0e0e10"
       shade="#cfc7b8"
       curl={95}
-      length={3.0}
+      length={2.15}
+      headroom={0.1}
+      footroom={0.08}
       className="bg-[#f4f1ea] text-[#141414]"
     >
       {/* Warm linen base matching OrbitHero (#fbfaf7) and HowItWorks (#f5f3ed) */}
       <div className="absolute inset-0 bg-[#f4f1ea]" />
 
       {/* Permanent seamless top fade from OrbitHero (#fbfaf7) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[16svh] bg-gradient-to-b from-[#fbfaf7] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[10svh] bg-gradient-to-b from-[#fbfaf7] to-transparent" />
 
       {/* Subtle warm Champagne Gold bloom rising softly behind the cards */}
       <div
-        className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-[100svh]"
+        className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-[90svh]"
         style={{
           opacity: "calc(0.15 + var(--form) * 0.75)",
           translate: "0 calc((1 - var(--form)) * 14svh)",
@@ -93,10 +121,10 @@ export function FeaturesSection() {
       </div>
 
       {/* Permanent seamless bottom fade into HowItWorks (#f5f3ed) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[18svh] bg-gradient-to-b from-transparent to-[#f5f3ed]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[12svh] bg-gradient-to-b from-transparent to-[#f5f3ed]" />
 
-      {/* Opening editorial headline — fades & lifts smoothly as the first card deals */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 pb-[6svh] text-center">
+      {/* Opening editorial headline — anchored near top so there is no gap below Hero */}
+      <div className="pointer-events-none absolute inset-0 flex items-start justify-center px-6 pt-[7svh] text-center sm:pt-[9svh]">
         <div
           style={{
             opacity: "clamp(0, 1 - (var(--p) - 0.01) * 11, 1)",

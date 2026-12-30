@@ -40,7 +40,7 @@ type Props = {
   className?: string;
 };
 
-const SEG = 24;
+const SEG = 10;
 const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -56,10 +56,7 @@ function Face({ card }: { card: DealCard }) {
           ["--deal-ink" as string]: "var(--tint-ink)",
           ["--deal-mute" as string]:
             "color-mix(in srgb, var(--tint-ink) 72%, transparent)",
-          maskImage:
-            "radial-gradient(circle at 100% 0%, #000 calc(var(--fill) * 150% - 40%), transparent calc(var(--fill) * 150%))",
-          WebkitMaskImage:
-            "radial-gradient(circle at 100% 0%, #000 calc(var(--fill) * 150% - 40%), transparent calc(var(--fill) * 150%))",
+          opacity: "var(--fill)",
         }}
       >
         {card.content}
@@ -225,7 +222,7 @@ export function CardDeal({
       const target = reduced
         ? 1
         : clamp(-rect.top / Math.max(1, rect.height - H));
-      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 7));
+      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 18));
       pane.style.setProperty("--p", P.toFixed(4));
 
       const START = 0.04;

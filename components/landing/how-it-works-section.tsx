@@ -1,73 +1,91 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mic, Layers, Target } from "lucide-react";
+import {
+  Check,
+  ArrowRight,
+  Rocket,
+  BarChart3,
+  Code2,
+  Compass,
+} from "lucide-react";
 
 const STEPS = [
   {
     num: "01",
-    tag: "Diskusi",
     title: "Konsultasi & Arsitektur",
+    shortDesc: "Diskusi kebutuhan dan rancangan sistem.",
     description:
-      "Kami memetakan kebutuhan bisnis, alur pengguna, dan target rilis Anda agar produk dibangun tepat sasaran.",
+      "Kami memetakan tujuan bisnis, alur pengguna, dan arsitektur teknis agar produk Anda dibangun di atas fondasi yang tepat.",
+    checklist: [
+      "Pemetaan fitur & target pengguna",
+      "Perancangan arsitektur database & API",
+      "Estimasi timeline & milestone jelas",
+    ],
   },
   {
     num: "02",
-    tag: "Produksi",
     title: "Desain & Pengembangan",
+    shortDesc: "Membangun fitur dengan standar terbaik.",
     description:
-      "Tim kami mengerjakan UI/UX, frontend, hingga backend SaaS secara transparan dengan update progres setiap sprint.",
+      "Tim kami merancang antarmuka UI/UX yang presisi sekaligus mengembangkan frontend dan backend SaaS secara transparan tiap sprint.",
+    checklist: [
+      "Desain sistem & prototipe interaktif",
+      "Pengembangan Next.js, API & autentikasi",
+      "Review progres berkala di staging link",
+    ],
   },
   {
     num: "03",
-    tag: "Rilis",
     title: "Peluncuran & Skalabilitas",
+    shortDesc: "Deploy, optimasi, dan scale untuk masa depan.",
     description:
-      "Website atau produk digital Anda tayang dengan performa optimal, SEO rapi, dan infrastruktur yang siap tumbuh.",
+      "Website atau produk digital Anda tayang dengan performa optimal, SEO rapi, dan infrastruktur cloud yang siap tumbuh.",
+    checklist: [
+      "Deploy ke produksi",
+      "Optimasi performa & SEO",
+      "Siapkan infrastruktur scaling",
+    ],
   },
 ];
 
-function StepVisual({ index }: { index: number }) {
-  const visuals = [
-    { Icon: Mic, label: "Brief · Pemetaan cepat" },
-    { Icon: Layers, label: "Sprint · Update berkala" },
-    { Icon: Target, label: "Siap tayang · Terkelola" },
-  ];
-  const { Icon, label } = visuals[index] ?? visuals[0];
+function StageIllustration({ stepIndex }: { stepIndex: number }) {
+  const icons = [Compass, Code2, Rocket];
+  const Icon = icons[stepIndex] ?? Compass;
 
   return (
-    <>
-      <div className="relative z-10 mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-white/65">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#c6a56b]" />
-        {label}
-      </div>
-
-      {/* Oversized flush corner icon */}
-      <div className="pointer-events-none absolute -bottom-5 -right-5 select-none">
-        <div className="absolute inset-0 rounded-full bg-[#c6a56b]/15 blur-2xl" />
-        <Icon
-          className="relative h-40 w-40 text-[#c6a56b]/25 transition-transform duration-500"
-          strokeWidth={1}
-        />
-      </div>
-    </>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-8 -right-8 z-0 select-none sm:-bottom-10 sm:-right-10"
+    >
+      <div className="absolute inset-6 rounded-full bg-[#c6a56b]/20 blur-3xl" />
+      <Icon
+        className={`hw-float relative h-52 w-52 text-[#c6a56b]/20 sm:h-64 sm:w-64 ${
+          stepIndex === 2 ? "-rotate-12" : ""
+        }`}
+        strokeWidth={0.9}
+      />
+    </div>
   );
 }
 
 export function HowItWorksSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrollStep, setScrollStep] = useState(0);
+  const [manualStep, setManualStep] = useState<number | null>(null);
 
   useEffect(() => {
     let raf = 0;
     const update = () => {
       const el = sectionRef.current;
-      if (!el) return;
+      if (!el || window.innerWidth < 768) return;
       const rect = el.getBoundingClientRect();
       const total = el.offsetHeight - window.innerHeight;
       if (total <= 0) return;
       const p = Math.min(1, Math.max(0, -rect.top / total));
-      setScrollProgress(p);
+      const next = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+      setScrollStep(next);
+      setManualStep(null);
     };
 
     const onScroll = () => {
@@ -85,130 +103,170 @@ export function HowItWorksSection() {
     };
   }, []);
 
-  // Map 0..1 scrollProgress to active step 0, 1, 2
-  const activeStep = scrollProgress < 0.34 ? 0 : scrollProgress < 0.68 ? 1 : 2;
+  const active = manualStep ?? scrollStep;
+  const current = STEPS[active];
 
-  const scrollToStep = (idx: number) => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const total = el.offsetHeight - window.innerHeight;
-    const targets = [0.05, 0.5, 0.92];
-    const top = el.getBoundingClientRect().top + window.scrollY + total * targets[idx];
-    window.scrollTo({ top, behavior: "smooth" });
+  const selectStep = (idx: number) => {
+    if (window.innerWidth >= 768 && sectionRef.current) {
+      const el = sectionRef.current;
+      const total = el.offsetHeight - window.innerHeight;
+      const targets = [0.06, 0.5, 0.92];
+      const top = el.getBoundingClientRect().top + window.scrollY + total * targets[idx];
+      window.scrollTo({ top, behavior: "smooth" });
+    } else {
+      setManualStep(idx);
+    }
   };
 
   return (
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative overflow-x-clip border-b border-[#e5e2da] bg-[#f5f3ed] md:h-[240vh]"
+      className="relative overflow-x-clip border-b border-[#e5e2da] bg-[#f5f3ed] md:h-[220vh]"
     >
       <style>{`
-        @keyframes hw-wave {
-          0%, 100% { transform: scaleY(0.3); }
-          50% { transform: scaleY(1); }
+        @keyframes hw-card-enter {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes hw-pulse-line {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(200%); }
+        @keyframes hw-float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-7px); }
         }
-        .hw-wave-bar {
-          transform-origin: center;
-          animation: hw-wave 1.1s ease-in-out infinite;
+        .hw-enter {
+          animation: hw-card-enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
-        .hw-flow-beam {
-          animation: hw-pulse-line 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        .hw-float {
+          animation: hw-float 4.5s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) {
-          .hw-wave-bar, .hw-flow-beam { animation: none; }
+          .hw-enter, .hw-float { animation: none; }
         }
       `}</style>
 
-      {/* Desktop Sticky Parallax Container */}
-      <div className="mx-auto max-w-6xl px-6 py-20 md:sticky md:top-0 md:flex md:h-screen md:items-center md:py-0">
-        <div className="grid w-full items-center gap-12 md:grid-cols-12">
-          {/* Left Column: Sticky Narrative + Scroll Step Indicator */}
-          <div className="md:col-span-5">
+      <div className="mx-auto max-w-6xl px-6 py-16 md:sticky md:top-0 md:flex md:h-screen md:items-center md:py-0">
+        <div className="grid w-full items-center gap-12 lg:grid-cols-12">
+          {/* Left Column: Editorial Header + Connected Timeline Stepper + Mini CTA */}
+          <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
               <span className="h-[1.5px] w-7 rounded-full bg-[#c6a56b]" />
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#7d7c79]">
                 Alur Kerja
               </span>
             </div>
+
             <h2
               className="mt-4 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl sm:leading-[1.06]"
               style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
             >
-              Dari konsep awal{" "}
+              Dari konsep awal
+              <br />
               <span className="italic font-normal text-[#5a5853]">hingga siap rilis.</span>
             </h2>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#7d7c79]">
-              Scroll untuk melihat proses pengerjaan produk digital di xcodetech—terstruktur,
+
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#7d7c79]">
+              Pilih tahapan untuk melihat proses pengerjaan produk digital di xcodetech—terstruktur,
               transparan, dan tanpa drama.
             </p>
 
-            {/* Step Progress List (Desktop) */}
-            <div className="mt-8 hidden space-y-2.5 md:block">
+            {/* Connected Vertical Stepper */}
+            <div className="relative mt-8 space-y-3">
+              {/* Vertical connector line behind step circles */}
+              <div
+                aria-hidden="true"
+                className="absolute bottom-8 left-[17px] top-8 w-px bg-[#e0ddd4]"
+              />
+
               {STEPS.map((step, idx) => {
-                const isActive = activeStep === idx;
+                const isActive = active === idx;
+                const isDone = idx < active;
+
                 return (
                   <button
                     key={step.num}
                     type="button"
-                    onClick={() => scrollToStep(idx)}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-4 py-3 text-left transition-all duration-300 ${
-                      isActive
-                        ? "border-[#141414] bg-[#fdfdfc] shadow-sm"
-                        : "border-transparent bg-transparent opacity-55 hover:opacity-85"
+                    onClick={() => selectStep(idx)}
+                    className={`group relative flex w-full cursor-pointer items-center gap-3.5 text-left transition-all duration-200 ${
+                      isActive ? "z-10" : ""
                     }`}
                   >
-                    <span className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-semibold text-[#c6a56b]">
-                        {step.num}
-                      </span>
-                      <span className="text-sm font-medium text-[#141414]">{step.title}</span>
-                    </span>
+                    {/* Step Number Circle */}
                     <span
-                      className={`h-1.5 w-1.5 rounded-full transition-transform ${
-                        isActive ? "scale-125 bg-[#141414]" : "bg-[#cfcdc8]"
+                      className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold transition-all duration-200 ${
+                        isActive
+                          ? "bg-[#c6a56b] text-[#0e0e10] ring-4 ring-[#c6a56b]/20"
+                          : isDone
+                            ? "border border-[#c6a56b]/60 bg-[#fdfdfc] text-[#141414]"
+                            : "border border-[#e5e2da] bg-[#fdfdfc] text-[#8b8a87] group-hover:border-[#c6a56b]/50"
                       }`}
-                    />
+                    >
+                      {step.num}
+                    </span>
+
+                    {/* Clean Step Row (no extra icons) */}
+                    <div
+                      className={`flex flex-1 flex-col justify-center rounded-2xl px-4 py-3.5 transition-all duration-200 ${
+                        isActive
+                          ? "border border-[#c6a56b]/70 bg-[#fdfdfc] shadow-[0_14px_34px_-22px_rgba(30,25,18,0.28)]"
+                          : "border border-transparent bg-transparent hover:bg-[#fdfdfc]/60"
+                      }`}
+                    >
+                      <div className="truncate text-sm font-semibold text-[#141414]">
+                        {step.title}
+                      </div>
+                      <div className="mt-0.5 truncate text-xs text-[#7d7c79]">
+                        {step.shortDesc}
+                      </div>
+                    </div>
                   </button>
                 );
               })}
+            </div>
 
-              {/* Continuous Scroll Progress Bar */}
-              <div className="pt-2">
-                <div className="h-[2px] w-full overflow-hidden rounded-full bg-[#e5e2da]">
-                  <div
-                    className="h-full rounded-full bg-[#c6a56b] transition-all duration-150 ease-out"
-                    style={{ width: `${Math.max(8, scrollProgress * 100)}%` }}
-                  />
+            {/* Bottom Mini CTA Strip */}
+            <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-[#e5e2da] bg-[#fdfdfc] p-3.5 shadow-[0_10px_28px_-22px_rgba(30,25,18,0.18)]">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f5efe2] text-[#9d7e46]">
+                  <BarChart3 className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="truncate text-xs font-semibold text-[#141414]">
+                    Siap untuk berkembang?
+                  </div>
+                  <div className="truncate text-[11px] text-[#7d7c79]">
+                    Mari wujudkan ide Anda bersama kami.
+                  </div>
                 </div>
               </div>
+              <a
+                href="#pricing"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#141414] px-4 py-2 text-xs font-medium text-white transition-transform hover:-translate-y-0.5"
+              >
+                Mulai Sekarang
+                <ArrowRight className="h-3 w-3" />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Parallax 1-by-1 Card Stack (Desktop) + Stacked List (Mobile) */}
-          <div className="md:col-span-7">
-            {/* Desktop Parallax Stage */}
-            <div className="relative hidden h-[390px] md:block">
+          {/* Right Column: Rotating Arc Obsidian Cards (top-right -> center -> bottom-right) */}
+          <div className="lg:col-span-7">
+            {/* Desktop Scroll-Driven Rotating Arc Stack */}
+            <div className="relative hidden h-[400px] md:block">
               {STEPS.map((step, idx) => {
-                const isActive = activeStep === idx;
-                const isPast = idx < activeStep;
-                const isFuture = idx > activeStep;
+                const isActive = active === idx;
+                const isPast = idx < active;
+                const isFuture = idx > active;
 
-                // Enter from top-right -> settle at center -> exit toward bottom-right
                 let transform = "translate3d(0, 0, 0) scale(1) rotate(0deg)";
                 let opacity = 1;
                 let zIndex = 20;
 
                 if (isFuture) {
-                  transform = "translate3d(140px, -110px, 0) scale(0.9) rotate(4deg)";
+                  transform = "translate3d(170px, -135px, 0) scale(0.88) rotate(8deg)";
                   opacity = 0;
                   zIndex = 10;
                 } else if (isPast) {
-                  transform = "translate3d(140px, 120px, 0) scale(0.9) rotate(-4deg)";
+                  transform = "translate3d(170px, 145px, 0) scale(0.88) rotate(-8deg)";
                   opacity = 0;
                   zIndex = 10;
                 }
@@ -222,55 +280,107 @@ export function HowItWorksSection() {
                       zIndex,
                       pointerEvents: isActive ? "auto" : "none",
                     }}
-                    className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-[#0e0e10] p-8 text-white shadow-[0_32px_70px_-28px_rgba(0,0,0,0.65)] transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+                    className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-[#0e0e10] p-8 text-white shadow-[0_32px_75px_-30px_rgba(0,0,0,0.65)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-10"
                   >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-semibold tracking-widest text-[#c6a56b]">
-                          TAHAP {step.num} {"//"} {step.tag.toUpperCase()}
-                        </span>
-                        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-0.5 font-mono text-[11px] text-white/60">
-                          {idx + 1} dari {STEPS.length}
-                        </span>
-                      </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-20"
+                      style={{
+                        backgroundSize: "40px 40px",
+                        backgroundImage:
+                          "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#c6a56b]/20 blur-[90px]"
+                    />
 
+                    <div className="relative z-10 flex items-center justify-between">
+                      <span className="inline-flex items-center rounded-full border border-[#c6a56b]/30 bg-[#c6a56b]/10 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-widest text-[#c6a56b]">
+                        TAHAP {step.num} / {STEPS.length}
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 mt-6">
                       <h3
-                        className="mt-5 text-3xl font-medium tracking-tight text-white"
+                        className="text-3xl font-medium tracking-tight text-white sm:text-4xl"
                         style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
                       >
                         {step.title}
                       </h3>
-                      <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-white/65">
+                      <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/65">
                         {step.description}
                       </p>
+
+                      <div className="mt-7 pb-2">
+                        <ul className="space-y-3">
+                          {step.checklist.map((item) => (
+                            <li key={item} className="flex items-center gap-3 text-sm text-white/85">
+                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c6a56b]/20 text-[#c6a56b]">
+                                <Check className="h-3 w-3" strokeWidth={2.5} />
+                              </span>
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <StepVisual index={idx} />
+                    <StageIllustration stepIndex={idx} />
                   </div>
                 );
               })}
             </div>
 
-            {/* Mobile Stack */}
-            <div className="space-y-5 md:hidden">
-              {STEPS.map((step, idx) => (
-                <div
-                  key={step.num}
-                  className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#0e0e10] p-6 text-white shadow-[0_20px_50px_-24px_rgba(0,0,0,0.55)]"
+            {/* Mobile Active Card */}
+            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0e0e10] p-7 text-white shadow-[0_32px_75px_-30px_rgba(0,0,0,0.65)] md:hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-20"
+                style={{
+                  backgroundSize: "40px 40px",
+                  backgroundImage:
+                    "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#c6a56b]/20 blur-[90px]"
+              />
+
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="inline-flex items-center rounded-full border border-[#c6a56b]/30 bg-[#c6a56b]/10 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-widest text-[#c6a56b]">
+                  TAHAP {current.num} / {STEPS.length}
+                </span>
+              </div>
+
+              <div key={current.num} className="hw-enter relative z-10 mt-6">
+                <h3
+                  className="text-3xl font-medium tracking-tight text-white"
+                  style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
                 >
-                  <span className="font-mono text-[11px] font-semibold tracking-widest text-[#c6a56b]">
-                    TAHAP {step.num} {"//"} {step.tag.toUpperCase()}
-                  </span>
-                  <h3
-                    className="mt-3 text-2xl font-medium tracking-tight text-white"
-                    style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{step.description}</p>
-                  <StepVisual index={idx} />
+                  {current.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/65">
+                  {current.description}
+                </p>
+
+                <div className="mt-6 pb-2">
+                  <ul className="space-y-3">
+                    {current.checklist.map((item) => (
+                      <li key={item} className="flex items-center gap-3 text-sm text-white/85">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c6a56b]/20 text-[#c6a56b]">
+                          <Check className="h-3 w-3" strokeWidth={2.5} />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
+              </div>
+
+              <StageIllustration stepIndex={active} />
             </div>
           </div>
         </div>

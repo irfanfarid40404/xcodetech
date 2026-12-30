@@ -131,7 +131,7 @@ const CSS = `
 
 /* mobile: readable typography & fitted orbit scene */
 @media (max-width:767px){
-  .oh{height:auto;min-height:100svh;padding:84px 16px 32px}
+  .oh{height:auto;min-height:0;padding:84px 16px 12px}
   .oh .oh-stage{position:relative;left:auto;top:auto;width:100%;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;text-align:center}
   .oh .abs{position:static}
   .oh .h1{margin-top:8px}
