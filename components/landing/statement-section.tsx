@@ -15,10 +15,10 @@ const STATEMENT_WORDS =
 
 const PAGE_INDEX = [
   { href: "#work", label: "Lihat portofolio" },
-  { href: "#features", label: "Apa yang kami kerjakan" },
+  { href: "#features", label: "Layanan kami" },
   { href: "#method", label: "Cara kami bekerja" },
-  { href: "#studio", label: "Di balik studio" },
-  { href: "#journal", label: "Ide & catatan" },
+  { href: "#integrations", label: "Teknologi & integrasi" },
+  { href: "#faq", label: "Pertanyaan umum" },
   { href: "#contact", label: "Mulai proyek" },
 ];
 

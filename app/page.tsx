@@ -1,11 +1,9 @@
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 import { StatementSection } from "@/components/landing/statement-section";
 import { WorkSection } from "@/components/landing/work-section";
-import { AgainSection } from "@/components/landing/again-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { MethodSection } from "@/components/landing/method-section";
-import { StudioSection } from "@/components/landing/studio-section";
-import { JournalSection } from "@/components/landing/journal-section";
+import { IntegrationsSection } from "@/components/landing/integrations-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { ContactSection } from "@/components/landing/contact-section";
 import { FooterSection } from "@/components/landing/footer-section";
@@ -25,11 +23,9 @@ export default function Home() {
         />
         <StatementSection />
         <WorkSection />
-        <AgainSection />
         <FeaturesSection />
         <MethodSection />
-        <StudioSection />
-        <JournalSection />
+        <IntegrationsSection />
         <FaqSection />
         <ContactSection />
       </main>

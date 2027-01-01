@@ -73,7 +73,11 @@ function LargeMarqueeCard({
 
 export function IntegrationsSection() {
   return (
-    <section id="integrations" className="py-24 sm:py-32">
+    <section
+      id="integrations"
+      aria-labelledby="integrations-title"
+      className="border-t border-[#e5e2da] bg-[#fbfaf7] py-24 sm:py-32"
+    >
       <style>{`
         @keyframes int-marquee-l {
           0% { transform: translateX(0); }
@@ -108,11 +112,16 @@ export function IntegrationsSection() {
             <span className="h-px w-6 bg-[#c6a56b]/80" />
           </div>
           <h2
+            id="integrations-title"
             className="mt-4 text-4xl font-medium tracking-tight text-[#121212] sm:text-5xl sm:leading-[1.06]"
             style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
           >
             Stack modern yang{" "}
-            <span className="italic font-normal text-[#5a5853]">cepat &amp; teruji.</span>
+            <span className="italic font-normal text-[#5a5853]">cepat &amp; teruji</span>
+            <span
+              aria-hidden="true"
+              className="ml-1 inline-block h-2.5 w-2.5 rounded-full bg-[#c6a56b]"
+            />
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#7d7c79]">
             Dibangun di atas infrastruktur cloud terbaik dan siap terhubung ke seluruh layanan

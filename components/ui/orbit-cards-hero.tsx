@@ -341,8 +341,8 @@ export function OrbitHero({
             { label: "Portofolio", href: "#work" },
             { label: "Layanan", href: "#features" },
             { label: "Cara Kerja", href: "#method" },
-            { label: "Studio", href: "#studio" },
-            { label: "Jurnal", href: "#journal" },
+            { label: "Teknologi", href: "#integrations" },
+            { label: "FAQ", href: "#faq" },
           ].map((item) => (
             <a
               key={item.href}
@@ -523,8 +523,8 @@ export function OrbitHero({
             { num: "01", label: "Portofolio", href: "#work" },
             { num: "02", label: "Layanan", href: "#features" },
             { num: "03", label: "Cara Kerja", href: "#method" },
-            { num: "04", label: "Studio", href: "#studio" },
-            { num: "05", label: "Jurnal", href: "#journal" },
+            { num: "04", label: "Teknologi", href: "#integrations" },
+            { num: "05", label: "FAQ", href: "#faq" },
           ].map((item) => (
             <a
               key={item.href}

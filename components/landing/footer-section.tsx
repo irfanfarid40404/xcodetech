@@ -74,11 +74,14 @@ export function FooterSection() {
             <a href="#method" className="text-sm text-[#d6d3cb] hover:text-[#c6a56b]">
               Cara Kerja
             </a>
-            <a href="#studio" className="text-sm text-[#d6d3cb] hover:text-[#c6a56b]">
-              Studio
+            <a href="#integrations" className="text-sm text-[#d6d3cb] hover:text-[#c6a56b]">
+              Teknologi
             </a>
-            <a href="#journal" className="text-sm text-[#d6d3cb] hover:text-[#c6a56b]">
-              Jurnal
+            <a href="#faq" className="text-sm text-[#d6d3cb] hover:text-[#c6a56b]">
+              FAQ
+            </a>
+            <a href="#contact" className="text-sm text-[#d6d3cb] hover:text-[#c6a56b]">
+              Kontak
             </a>
           </nav>
 
