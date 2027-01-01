@@ -1,15 +1,19 @@
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
+import { StatementSection } from "@/components/landing/statement-section";
+import { WorkSection } from "@/components/landing/work-section";
+import { AgainSection } from "@/components/landing/again-section";
 import { FeaturesSection } from "@/components/landing/features-section";
-import { HowItWorksSection } from "@/components/landing/how-it-works-section";
-import { IntegrationsSection } from "@/components/landing/integrations-section";
-import { ProjectsSection } from "@/components/landing/projects-section";
-import { PricingSection } from "@/components/landing/pricing-section";
-import { CtaFooter } from "@/components/landing/cta-footer";
+import { MethodSection } from "@/components/landing/method-section";
+import { StudioSection } from "@/components/landing/studio-section";
+import { JournalSection } from "@/components/landing/journal-section";
+import { FaqSection } from "@/components/landing/faq-section";
+import { ContactSection } from "@/components/landing/contact-section";
+import { FooterSection } from "@/components/landing/footer-section";
 
 export default function Home() {
   return (
-    <div className="relative w-full overflow-x-clip bg-[#fbfaf7]">
-      <main className="relative z-10 min-h-screen w-full bg-[#fbfaf7] text-[#141414] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.28)]">
+    <div className="relative w-full overflow-x-clip bg-[#fbfaf7] text-[#141414]">
+      <main id="main" className="relative w-full">
         <OrbitHero
           brand="xcodetech"
           titleLine1="Website & SaaS"
@@ -19,13 +23,17 @@ export default function Home() {
           secondaryCta="Lihat alur"
           ringSeconds={46}
         />
+        <StatementSection />
+        <WorkSection />
+        <AgainSection />
         <FeaturesSection />
-        <HowItWorksSection />
-        <IntegrationsSection />
-        <ProjectsSection />
-        <PricingSection />
+        <MethodSection />
+        <StudioSection />
+        <JournalSection />
+        <FaqSection />
+        <ContactSection />
       </main>
-      <CtaFooter />
+      <FooterSection />
     </div>
   );
 }

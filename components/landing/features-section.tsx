@@ -1,158 +1,277 @@
 "use client";
 
-import { CardDeal, type DealCard } from "@/components/ui/card-deal";
-import { Compass, Code2, Rocket, ShieldCheck } from "lucide-react";
+import { useRef } from "react";
+import Image from "next/image";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 
-const SERVICE_ITEMS = [
+type CapabilityItem = {
+  num: string;
+  title: string;
+  line: string;
+  tags: string[];
+  image: string;
+  alt: string;
+};
+
+const CAPABILITIES: CapabilityItem[] = [
   {
     num: "01",
-    title: "Desain",
-    line: "Identitas visual, UI/UX, dan sistem desain berkarakter.",
-    icon: Compass,
+    title: "Brand & Identitas Digital",
+    line: "Positioning, sistem visual, dan arah desain yang berkarakter agar bisnis Anda langsung dikenali dan relevan bertahun-tahun.",
+    tags: ["Strategi Brand", "Identitas Visual", "Sistem Desain", "Panduan Brand"],
+    image:
+      "https://images.unsplash.com/photo-1617825295690-28ae56c56135?auto=format&fit=crop&w=1080&h=810&q=80",
+    alt: "Contoh sistem kemasan dan identitas visual brand modern",
   },
   {
     num: "02",
-    title: "Bangun",
-    line: "Kode cepat, rapi, dan arsitektur SaaS siap skala.",
-    icon: Code2,
+    title: "Website & Aplikasi SaaS",
+    line: "Platform web dan produk SaaS yang dirancang, dibangun, dan diukur performanya oleh satu tim terpadu dari sketsa awal.",
+    tags: ["Arsitektur SaaS", "UI & UX", "Full-Stack Next.js", "Dashboard Admin"],
+    image:
+      "https://images.unsplash.com/photo-1601972599720-36938d4ecd31?auto=format&fit=crop&w=1080&h=810&q=80",
+    alt: "Tangan memegang smartphone menampilkan antarmuka aplikasi digital",
   },
   {
     num: "03",
-    title: "Rilis",
-    line: "Tayang di domain Anda dengan performa & SEO optimal.",
-    icon: Rocket,
+    title: "Landing Page & Konversi",
+    line: "Halaman penawaran dengan struktur narasi yang terukur, animasi halus, dan kecepatan muat tinggi untuk memaksimalkan konversi.",
+    tags: ["Copywriting", "Motion UI", "SEO Teknis", "Optimasi Kecepatan"],
+    image:
+      "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?auto=format&fit=crop&w=1080&h=810&q=80",
+    alt: "Perencanaan struktur produk dan strategi kampanye digital",
   },
   {
     num: "04",
-    title: "Rawat",
-    line: "Pemeliharaan, update fitur, dan monitoring 24/7.",
-    icon: ShieldCheck,
+    title: "Integrasi & Otomasi AI",
+    line: "Alur kerja cerdas, integrasi pembayaran, API, dan asisten AI praktis yang langsung dipakai tim Anda setiap hari.",
+    tags: ["Integrasi API", "Payment Gateway", "Asisten AI", "Otomasi Alur"],
+    image:
+      "https://images.unsplash.com/photo-1769675353367-e581059c7c43?auto=format&fit=crop&w=1080&h=810&q=80",
+    alt: "Visualisasi jejak cahaya abstrak melambangkan sistem AI",
+  },
+  {
+    num: "05",
+    title: "Rilis & Perawatan 24/7",
+    line: "Tayang di domain Anda dengan infrastruktur cloud siap skala, pembaruan fitur berkala, dan monitoring tanpa henti.",
+    tags: ["Deploy Produksi", "Cloud Scaling", "Keamanan", "Support 24/7"],
+    image:
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1080&h=810&q=80",
+    alt: "Kode aplikasi modern pada layar pengembangan perangkat lunak",
   },
 ];
 
-const DEAL_CARDS: DealCard[] = SERVICE_ITEMS.map((item) => {
-  const Icon = item.icon;
-  return {
-    label: `${item.title}: ${item.line}`,
-    content: (
-      <div className="relative h-full w-full overflow-hidden rounded-[inherit] border border-white/10 bg-[var(--deal-bg,#0e0e10)] text-[var(--deal-ink,#ffffff)] [container-type:size]">
-        {/* Subtle 40px architectural grid overlay */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundSize: "40px 40px",
-            backgroundImage:
-              "linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px)",
-          }}
-        />
+function CapabilityCard({
+  item,
+  index,
+  total,
+  deckProgress,
+}: {
+  item: CapabilityItem;
+  index: number;
+  total: number;
+  deckProgress: MotionValue<number>;
+}) {
+  const cardRef = useRef<HTMLLIElement>(null);
 
-        {/* Soft Champagne Gold corner glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-[18cqw] -right-[18cqw] h-[64cqw] w-[64cqw] rounded-full bg-[#c6a56b]/20 blur-3xl"
-        />
+  // Local scroll progress for the image iris/parallax inside this card
+  const { scrollYProgress: mediaProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
 
-        <div className="relative z-10 flex h-full flex-col justify-between p-[6.5cqw]">
-          <div className="flex items-center gap-[2.4cqw]">
-            <span className="h-px w-[4.5cqw] bg-[#c6a56b]/70" />
-            <span className="font-mono text-[3cqw] font-medium tracking-[0.22em] text-[#c6a56b]">
-              {item.num} / 04
-            </span>
-          </div>
+  const smoothMedia = useSpring(mediaProgress, {
+    stiffness: 160,
+    damping: 26,
+    mass: 0.4,
+  });
 
-          <div className="max-w-[78%]">
-            <div
-              className="text-[8.8cqw] leading-none font-medium tracking-[-0.03em]"
-              style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
+  const imageY = useTransform(smoothMedia, [0, 1], ["-6%", "6%"]);
+  const imageScale = useTransform(smoothMedia, [0, 0.5, 1], [1.14, 1.07, 1.03]);
+
+  // Stacking depth: as subsequent cards arrive, this card gently recedes & dims
+  const isLast = index === total - 1;
+  const start = index / total;
+  const end = Math.min(1, (index + 1) / total);
+
+  const cardScale = useTransform(
+    deckProgress,
+    [start, end],
+    isLast ? [1, 1] : [1, 0.94]
+  );
+  const cardY = useTransform(
+    deckProgress,
+    [start, end],
+    isLast ? [0, 0] : [0, -14]
+  );
+  const shadeOpacity = useTransform(
+    deckProgress,
+    [start, end],
+    isLast ? [0, 0] : [0, 0.55]
+  );
+
+  return (
+    <li
+      ref={cardRef}
+      className="sticky"
+      style={{
+        top: `calc(84px + ${index * 18}px)`,
+        zIndex: index + 1,
+      }}
+    >
+      <motion.div
+        style={{
+          scale: cardScale,
+          y: cardY,
+        }}
+        className="relative grid origin-top items-center gap-7 overflow-hidden rounded-[28px] border border-white/10 bg-[#17161b] p-6 text-[#fbfaf7] shadow-[0_-18px_50px_rgba(14,14,16,0.55)] will-change-transform sm:p-9 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:p-11"
+      >
+        {/* Left text & tags */}
+        <div className="relative z-10 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="h-px w-6 bg-[#c6a56b]/70" />
+              <span className="font-mono text-xs font-medium tracking-[0.2em] text-[#c6a56b]">
+                {item.num} / 0{total}
+              </span>
+            </div>
+
+            <h3
+              className="mt-5 text-[clamp(1.75rem,3vw,2.65rem)] leading-[1.1] font-medium tracking-[-0.025em] text-[#fbfaf7]"
+              style={{
+                fontFamily: "var(--font-orbit-newsreader), Newsreader, serif",
+              }}
             >
               {item.title}
-            </div>
-            <p className="mt-[2.4cqw] text-[3.7cqw] leading-[1.4] text-[var(--deal-mute,rgba(255,255,255,0.65))]">
+            </h3>
+
+            <p className="mt-3.5 max-w-lg text-[15px] leading-[1.6] text-[#a3a19c] sm:text-base">
               {item.line}
             </p>
           </div>
+
+          <ul className="mt-7 flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium tracking-tight text-[#e8e5dd] transition-colors hover:border-[#c6a56b]/50 hover:text-[#c6a56b]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Oversized Corner Bleed Icon */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-[7cqw] -right-[7cqw] z-0 select-none"
-        >
-          <Icon
-            className="h-[38cqw] w-[38cqw] -rotate-12 text-[#c6a56b]/20"
-            strokeWidth={0.9}
+        {/* Right media with scroll parallax */}
+        <div className="relative z-10 aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#0e0e10]">
+          <motion.div
+            style={{
+              y: imageY,
+              scale: imageScale,
+            }}
+            className="relative h-[112%] w-full -top-[6%] will-change-transform"
+          >
+            <Image
+              src={item.image}
+              alt={item.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 44vw"
+              className="object-cover"
+            />
+          </motion.div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0e10]/45 via-transparent to-transparent"
           />
         </div>
-      </div>
-    ),
-  };
-});
+
+        {/* Stacking shade overlay as the next card rises over this one */}
+        <motion.span
+          aria-hidden="true"
+          style={{ opacity: shadeOpacity }}
+          className="pointer-events-none absolute inset-0 z-20 bg-[#0e0e10]"
+        />
+      </motion.div>
+    </li>
+  );
+}
 
 export function FeaturesSection() {
+  const deckRef = useRef<HTMLOListElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: deckRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smoothDeckProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.4,
+  });
+
   return (
-    <CardDeal
+    <section
       id="features"
-      cards={DEAL_CARDS}
-      tint="#c6a56b"
-      tintInk="#0e0e10"
-      shade="#cfc7b8"
-      curl={95}
-      length={2.15}
-      headroom={0.1}
-      footroom={0.08}
-      className="bg-[#f4f1ea] text-[#141414]"
+      aria-labelledby="capabilities-title"
+      className="relative bg-[#0e0e10] px-[clamp(16px,3.4vw,48px)] pt-[clamp(64px,9vh,112px)] pb-[clamp(88px,13vh,160px)] text-[#fbfaf7]"
     >
-      {/* Warm linen base matching OrbitHero (#fbfaf7) and HowItWorks (#f5f3ed) */}
-      <div className="absolute inset-0 bg-[#f4f1ea]" />
-
-      {/* Permanent seamless top fade from OrbitHero (#fbfaf7) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[10svh] bg-gradient-to-b from-[#fbfaf7] to-transparent" />
-
-      {/* Subtle warm Champagne Gold bloom rising softly behind the cards */}
-      <div
-        className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-[90svh]"
-        style={{
-          opacity: "calc(0.15 + var(--form) * 0.75)",
-          translate: "0 calc((1 - var(--form)) * 14svh)",
-        }}
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_75%,rgba(198,165,107,0.34)_0%,rgba(198,165,107,0.16)_38%,rgba(244,241,234,0)_76%)]" />
-      </div>
-
-      {/* Permanent seamless bottom fade into HowItWorks (#f5f3ed) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[12svh] bg-gradient-to-b from-transparent to-[#f5f3ed]" />
-
-      {/* Opening editorial headline — anchored near top so there is no gap below Hero */}
-      <div className="pointer-events-none absolute inset-0 flex items-start justify-center px-6 pt-[7svh] text-center sm:pt-[9svh]">
-        <div
-          style={{
-            opacity: "clamp(0, 1 - (var(--p) - 0.01) * 11, 1)",
-            translate: "0 calc(clamp(0, var(--p) - 0.01, 0.1) * -55svh)",
-            filter: "blur(calc(clamp(0, var(--p) - 0.01, 0.1) * 50px))",
-          }}
-        >
-          <div className="inline-flex items-center gap-3">
-            <span className="h-px w-6 bg-[#c6a56b]/80" />
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#7d7c79]">
-              Layanan xcodetech
-            </span>
-            <span className="h-px w-6 bg-[#c6a56b]/80" />
+      <div className="mx-auto max-w-6xl">
+        {/* Section header (capabilities__head) */}
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-3">
+              <span className="h-px w-6 bg-[#c6a56b]/80" />
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#c6a56b]">
+                Layanan xcodetech
+              </span>
+            </div>
+            <h2
+              id="capabilities-title"
+              className="mt-4 text-[clamp(2.3rem,5vw,4rem)] leading-[1.04] font-medium tracking-[-0.03em] text-[#fbfaf7]"
+              style={{
+                fontFamily: "var(--font-orbit-newsreader), Newsreader, serif",
+              }}
+            >
+              Dibangun presisi,{" "}
+              <span className="italic font-normal text-[#c6a56b]">
+                siap untuk berkembang
+              </span>
+              <span
+                aria-hidden="true"
+                className="ml-1 inline-block h-2.5 w-2.5 rounded-full bg-[#c6a56b]"
+              />
+            </h2>
           </div>
-          <h2
-            className="mt-5 text-[clamp(2.4rem,5.5vw,4.4rem)] leading-[1.04] font-medium tracking-[-0.03em] text-[#121212]"
-            style={{ fontFamily: "var(--font-orbit-newsreader), Newsreader, serif" }}
-          >
-            <span className="block">Dibangun presisi,</span>
-            <span className="block italic font-normal text-[#5a5853]">
-              siap untuk berkembang.
-            </span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-sm text-[#7d7c79]">
-            Scroll untuk melihat empat pilar pengerjaan website &amp; SaaS kami.
+
+          <p className="max-w-md text-[15px] leading-relaxed text-[#a3a19c] sm:text-base">
+            Lima kapabilitas inti dan satu tim terpadu—mulai dari strategi awal,
+            desain sistem, hingga rilis produk digital Anda.
           </p>
         </div>
+
+        {/* Sticky stacking deck (capabilities__deck) */}
+        <ol
+          ref={deckRef}
+          className="mt-12 flex flex-col gap-7 sm:mt-16 sm:gap-10"
+        >
+          {CAPABILITIES.map((item, index) => (
+            <CapabilityCard
+              key={item.num}
+              item={item}
+              index={index}
+              total={CAPABILITIES.length}
+              deckProgress={smoothDeckProgress}
+            />
+          ))}
+        </ol>
       </div>
-    </CardDeal>
+    </section>
   );
 }

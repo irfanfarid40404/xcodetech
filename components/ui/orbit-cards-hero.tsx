@@ -338,11 +338,11 @@ export function OrbitHero({
 
         <nav className="hidden h-[38px] items-center gap-1 rounded-full border border-[#ebe9e4] bg-[#fbfaf7]/95 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:flex">
           {[
+            { label: "Portofolio", href: "#work" },
             { label: "Layanan", href: "#features" },
-            { label: "Alur Kerja", href: "#how-it-works" },
-            { label: "Teknologi", href: "#integrations" },
-            { label: "Portofolio", href: "#projects" },
-            { label: "Paket", href: "#pricing" },
+            { label: "Cara Kerja", href: "#method" },
+            { label: "Studio", href: "#studio" },
+            { label: "Jurnal", href: "#journal" },
           ].map((item) => (
             <a
               key={item.href}
@@ -356,7 +356,7 @@ export function OrbitHero({
 
         <div className="flex items-center gap-2.5">
           <a
-            href="#pricing"
+            href="#contact"
             className="hidden h-[38px] items-center gap-2 rounded-full bg-[#151515] px-5 text-[13px] font-medium tracking-[-0.01em] text-white transition-transform hover:-translate-y-0.5 md:inline-flex"
           >
             Konsultasi
@@ -391,10 +391,10 @@ export function OrbitHero({
             </span>
           ))}
         </p>
-        <a href="#pricing" className="abs btn go">
+        <a href="#contact" className="abs btn go">
           {primaryCta} <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" />
         </a>
-        <a href="#how-it-works" className="abs btn watch">
+        <a href="#method" className="abs btn watch">
           <i>
             <svg viewBox="0 0 8 8">
               <path d="M1 .6v6.8L7 4z" fill="#fff" />
@@ -520,11 +520,11 @@ export function OrbitHero({
 
         <nav className="flex flex-col divide-y divide-white/10">
           {[
-            { num: "01", label: "Layanan", href: "#features" },
-            { num: "02", label: "Alur Kerja", href: "#how-it-works" },
-            { num: "03", label: "Teknologi", href: "#integrations" },
-            { num: "04", label: "Portofolio", href: "#projects" },
-            { num: "05", label: "Paket", href: "#pricing" },
+            { num: "01", label: "Portofolio", href: "#work" },
+            { num: "02", label: "Layanan", href: "#features" },
+            { num: "03", label: "Cara Kerja", href: "#method" },
+            { num: "04", label: "Studio", href: "#studio" },
+            { num: "05", label: "Jurnal", href: "#journal" },
           ].map((item) => (
             <a
               key={item.href}
@@ -548,7 +548,7 @@ export function OrbitHero({
 
         <div className="flex flex-col gap-3">
           <a
-            href="#pricing"
+            href="#contact"
             onClick={() => setMenuOpen(false)}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#fbfaf7] text-sm font-semibold text-[#0e0e10]"
           >
